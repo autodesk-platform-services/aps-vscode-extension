@@ -401,6 +401,12 @@
                 "icon": "$(ellipsis)"
             },
             {
+                "command": "aps.dm.refresh",
+                "title": "%command.aps.dm.refresh.title%",
+                "category": "%category.DataManagement%",
+                "icon": "$(refresh)"
+            },
+            {
                 "command": "aps.dm.loadMore",
                 "title": "%command.aps.dm.loadMore.title%",
                 "category": "%category.DataManagement%",
@@ -986,6 +992,10 @@
                     "when": "false"
                 },
                 {
+                    "command": "aps.dm.refresh",
+                    "when": "aps:userSession"
+                },
+                {
                     "command": "aps.teamAdmin.viewTeamDetails",
                     "when": "false"
                 },
@@ -1135,6 +1145,11 @@
                     "group": "navigation"
                 },
                 {
+                    "command": "aps.dm.refresh",
+                    "when": "view == apsHubsView && aps:userSession",
+                    "group": "navigation"
+                },
+                {
                     "command": "aps.auth.logout",
                     "when": "(view == apsHubsView || view == apsIssuesView || view == apsWebhooksUserView || view == apsHubAdminUserView || view == apsTeamAdminView || view == apsTokenFlexView || view == apsBspReportingView) && aps:userSession",
                     "group": "navigation"
@@ -1230,6 +1245,11 @@
                     "command": "aps.oss.deleteBucket",
                     "when": "view == apsDataManagementView && !listMultiSelection && (viewItem == bucket || viewItem == bucket-filtered)",
                     "group": "3_remove@2"
+                },
+                {
+                    "command": "aps.dm.refresh",
+                    "when": "view == apsHubsView && (viewItem == hub || viewItem == project || viewItem == folder || viewItem == item || viewItem == version)",
+                    "group": "0_view@0"
                 },
                 {
                     "command": "aps.dm.copyHubID",
