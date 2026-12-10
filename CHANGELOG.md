@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [3.11.1] - 2026-12-10
+
 - Added
   - "Refresh" action for the Data Management (user) view, in the view title and on hub, project, folder, item, and version nodes, to pick up changes without signing out
 - Changed
