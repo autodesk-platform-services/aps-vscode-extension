@@ -26,6 +26,7 @@
     "command.aps.oss.generateSignedUrl.title": "Aláírt URL generálása",
     "command.aps.oss.deleteBucket.title": "Tároló törlése",
     "command.aps.oss.loadMore.title": "Továbbiak betöltése",
+    "command.aps.dm.refresh.title": "Frissítés",
     "command.aps.dm.loadMore.title": "Továbbiak betöltése",
     "category.DataManagement": "Autodesk Platform Services > Data Management",
     "command.aps.dm.copyHubID.title": "Hub azonosítójának másolása a vágólapra",

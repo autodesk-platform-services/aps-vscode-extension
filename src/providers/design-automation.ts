@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { BaseTreeProvider } from './base';
-import { IContext } from '../common';
+import { IContext, stringPropertySorter } from '../common';
 import * as dai from '../models/design-automation';
 
 type DesignAutomationEntry =
@@ -111,12 +111,12 @@ export class DesignAutomationDataProvider extends BaseTreeProvider<DesignAutomat
 
     private async _getOwnedAppBundles(entry: dai.IOwnedAppBundlesEntry): Promise<dai.IAppBundleEntry[]> {
         const { nickname, ids } = await this._context.designAutomationService.getOwnedAppBundles();
-        return ids.map(appbundle => ({ type: 'owned-appbundle', client: nickname, appbundle: appbundle, label: appbundle }));
+        return ids.map(appbundle => ({ type: 'owned-appbundle', client: nickname, appbundle: appbundle, label: appbundle } as dai.IAppBundleEntry)).sort(stringPropertySorter('label'));
     }
 
     private async _getSharedAppBundles(entry: dai.ISharedAppBundlesEntry): Promise<dai.ISharedAppBundleEntry[]> {
         const fullIDs = await this._context.designAutomationService.getSharedAppBundles();
-        return fullIDs.map(fullid => ({ type: 'shared-appbundle', fullid, label: fullid }));
+        return fullIDs.map(fullid => ({ type: 'shared-appbundle', fullid, label: fullid } as dai.ISharedAppBundleEntry)).sort(stringPropertySorter('label'));
     }
 
     private async _getAppBundleChildren(entry: dai.IAppBundleEntry): Promise<(dai.IAppBundleAliasesEntry | dai.IAppBundleVersionsEntry)[]> {
@@ -129,6 +129,7 @@ export class DesignAutomationDataProvider extends BaseTreeProvider<DesignAutomat
     private async _getAppBundleAliases(entry: dai.IAppBundleAliasesEntry): Promise<dai.IAppBundleAliasEntry[]> {
         const aliases = await this._context.designAutomationService.getAppBundleAliases(entry.appbundle);
         return aliases
+            .sort(stringPropertySorter('id'))
             .map(alias => ({ type: 'appbundle-alias', client: entry.client, appbundle: entry.appbundle, alias: alias.id, label: alias.id, version: alias.version }));
     }
 
@@ -139,12 +140,12 @@ export class DesignAutomationDataProvider extends BaseTreeProvider<DesignAutomat
 
     private async _getOwnedActivities(entry: dai.IOwnedActivitiesEntry): Promise<dai.IActivityEntry[]> {
         const { nickname, ids } = await this._context.designAutomationService.getOwnedActivities();
-        return ids.map(activity => ({ type: 'owned-activity', client: nickname, activity: activity, label: activity }));
+        return ids.map(activity => ({ type: 'owned-activity', client: nickname, activity: activity, label: activity } as dai.IActivityEntry)).sort(stringPropertySorter('label'));
     }
 
     private async _getSharedActivities(entry: dai.ISharedActivitiesEntry): Promise<dai.ISharedActivityEntry[]> {
         const fullIDs = await this._context.designAutomationService.getSharedActivities();
-        return fullIDs.map(fullid => ({ type: 'shared-activity', fullid, label: fullid }));
+        return fullIDs.map(fullid => ({ type: 'shared-activity', fullid, label: fullid } as dai.ISharedActivityEntry)).sort(stringPropertySorter('label'));
     }
 
     private async _getActivityChildren(entry: dai.IActivityEntry): Promise<(dai.IActivityAliasesEntry | dai.IActivityVersionsEntry)[]> {
@@ -157,6 +158,7 @@ export class DesignAutomationDataProvider extends BaseTreeProvider<DesignAutomat
     private async _getActivityAliases(entry: dai.IActivityAliasesEntry): Promise<DesignAutomationEntry[]> {
         const aliases = await this._context.designAutomationService.getActivityAliases(entry.activity);
         return aliases
+            .sort(stringPropertySorter('id'))
             .map(alias => ({ type: 'activity-alias', client: entry.client, activity: entry.activity, alias: alias.id, label: alias.id, version: alias.version }));
     }
 

@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import { BaseTreeProvider } from './base';
 import { Manifest, IDerivative } from '../models/model-derivative';
-import { IContext, showErrorMessage } from '../common';
+import { IContext, showErrorMessage, stringPropertySorter } from '../common';
 import * as hi from '../models/hubs';
 
 type HubsEntry = hi.IHub | hi.IProject | hi.IFolder | hi.IItem | hi.IVersion | IDerivative | hi.IHint | hi.ILoadMore;
@@ -53,8 +53,28 @@ export class HubsDataProvider extends BaseTreeProvider<HubsEntry> {
             this._loadedItems.clear();
             this._nextPageNumber.clear();
             this._parents.clear();
+        } else {
+            this._discardCache((entry as { id?: string }).id);
         }
         super.refresh(entry);
+    }
+
+    /** Re-fetches the given node (or the whole tree, if omitted) from the API, discarding everything cached beneath it. */
+    reload(entry?: HubsEntry) {
+        this.refresh(entry);
+    }
+
+    /** Forgets the loaded pages of the given parent ID and, recursively, of every loaded descendant. */
+    private _discardCache(parentId?: string) {
+        if (!parentId) {
+            return;
+        }
+        for (const child of this._loadedItems.get(parentId) ?? []) {
+            this._discardCache((child as { id?: string }).id);
+        }
+        this._loadedItems.delete(parentId);
+        this._nextPageNumber.delete(parentId);
+        this._parents.delete(parentId);
     }
 
     /** Fetches the next page for the given parent ID and refreshes just that node. */
@@ -74,7 +94,7 @@ export class HubsDataProvider extends BaseTreeProvider<HubsEntry> {
                 : isFolder(parent)
                 ? await this._context.hubsService.getFolderContentsPage(parent.projectId, parent.id, pageNumber, this._pageSize())
                 : await this._context.hubsService.getItemVersionsPage(parent.projectId, parent.id, pageNumber, this._pageSize());
-            this._loadedItems.set(parentId, [...loaded, ...page.items]);
+            this._loadedItems.set(parentId, this._sorted(parent, [...loaded, ...page.items]));
             if (page.nextPageNumber !== undefined) {
                 this._nextPageNumber.set(parentId, page.nextPageNumber);
             } else {
@@ -84,6 +104,13 @@ export class HubsDataProvider extends BaseTreeProvider<HubsEntry> {
         } catch(err) {
             showErrorMessage(`Could not load more items`, err);
         }
+    }
+
+    /** Sorts a hub's projects alphabetically by name (case-insensitive); other parents keep the API's order. */
+    private _sorted<T extends HubsEntry>(parent: hi.IHub | hi.IFolder | hi.IItem, items: T[]): T[] {
+        return isHub(parent)
+            ? [...items].sort(stringPropertySorter<hi.IProject>('name') as (a: T, b: T) => number)
+            : items;
     }
 
     /** Reads `autodesk.forge.data.hubsPageSize` and clamps it to the Data Management API's accepted 1-200 range. */
@@ -100,7 +127,7 @@ export class HubsDataProvider extends BaseTreeProvider<HubsEntry> {
         const key = parent.id;
         if (!this._loadedItems.has(key)) {
             const page = await fetchFirstPage();
-            this._loadedItems.set(key, page.items);
+            this._loadedItems.set(key, this._sorted(parent, page.items));
             this._parents.set(key, parent);
             if (page.nextPageNumber !== undefined) {
                 this._nextPageNumber.set(key, page.nextPageNumber);
@@ -230,7 +257,8 @@ export class HubsDataProvider extends BaseTreeProvider<HubsEntry> {
 
     async _getHubs(): Promise<HubsEntry[]> {
         try {
-            return await this._context.hubsService.getHubs();
+            const hubs = await this._context.hubsService.getHubs();
+            return hubs.sort(stringPropertySorter('name'));
         } catch (err) {
             return [{
                 hint: 'Could not retrieve hubs.',

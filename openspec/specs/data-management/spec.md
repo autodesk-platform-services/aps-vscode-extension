@@ -96,6 +96,22 @@ Projects, folder contents, and item versions SHALL be fetched one page at a time
 - **WHEN** the whole view is refreshed, for example after a Model Derivative translation is started from either the app or user view
 - **THEN** all loaded pages and continuation state are discarded and each parent is fetched again from its first page
 
+### Requirement: Hub and project ordering
+
+Hubs SHALL be listed alphabetically by name, case-insensitively. A hub's projects SHALL be listed alphabetically by name, case-insensitively. When further pages are loaded, the combined loaded projects SHALL be re-sorted. Children of other nodes SHALL keep the order returned by the API.
+
+#### Scenario: Hubs and projects sorted by name
+- **WHEN** the view is shown or a hub is expanded
+- **THEN** the hubs, or the hub's projects, are listed A-Z by name regardless of the order the API returned them in
+
+### Requirement: Refresh
+
+The view SHALL provide an "aps.dm.refresh" command, available as a view title button and in the context menu of hub, project, folder, item, and version nodes, and in the Command Palette while signed in. Invoked on a node, it SHALL discard the cached children of that node and of all its loaded descendants and fetch them again from the API. Invoked without a node, it SHALL refresh the whole view. No sign-out is required to see updated files and versions.
+
+#### Scenario: Refresh a folder
+- **WHEN** the user selects "Refresh" on a folder whose contents changed in the project
+- **THEN** the folder's contents, including nested folders already expanded, are fetched again and the updated files and versions are shown
+
 ### Requirement: Error hints
 
 When loading any level fails, the view SHALL show a single hint node in place of that level's children, with an explanatory tooltip. The failure SHALL NOT raise an error notification, and sibling nodes SHALL be unaffected.

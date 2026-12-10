@@ -26,6 +26,7 @@
     "command.aps.oss.generateSignedUrl.title": "Generate Signed URL",
     "command.aps.oss.deleteBucket.title": "Delete Bucket",
     "command.aps.oss.loadMore.title": "Load More",
+    "command.aps.dm.refresh.title": "Refresh",
     "command.aps.dm.loadMore.title": "Load More",
     "category.DataManagement": "Autodesk Platform Services > Data Management",
     "command.aps.dm.copyHubID.title": "Copy Hub ID to Clipboard",

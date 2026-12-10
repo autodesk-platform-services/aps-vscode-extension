@@ -171,7 +171,8 @@ export async function activate(_context: vscode.ExtensionContext) {
 			simpleStorageDataProvider.refresh();
 			hubsDataProvider.refresh();
 		},
-		(parentId) => hubsDataProvider.loadMore(parentId)
+		(parentId) => hubsDataProvider.loadMore(parentId),
+		(entry) => hubsDataProvider.reload(entry)
 	);
 	context.extensionContext.subscriptions.push(...dataManagementCommands.registerCommands());
 

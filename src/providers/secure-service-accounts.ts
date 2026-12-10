@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { BaseTreeProvider } from './base';
-import { IContext } from '../common';
+import { IContext, stringPropertySorter } from '../common';
 import { EntryType, ISecureServiceAccount, ISecureServiceAccountKey } from '../models/secure-service-accounts';
 
 type SecureServiceAccountsEntry = ISecureServiceAccount | ISecureServiceAccountKey;
@@ -54,10 +54,10 @@ export class SecureServiceAccountsDataProvider extends BaseTreeProvider<SecureSe
     }
 
     protected async getSecureServiceAccounts(): Promise<ISecureServiceAccount[]> {
-        return this.context.secureServiceAccountsService.getServiceAccounts();
+        return (await this.context.secureServiceAccountsService.getServiceAccounts()).sort(stringPropertySorter('email'));
     }
 
     protected async getSecureServiceAccountKeys(accountId: string): Promise<ISecureServiceAccountKey[]> {
-        return this.context.secureServiceAccountsService.getServiceAccountKeys(accountId);
+        return (await this.context.secureServiceAccountsService.getServiceAccountKeys(accountId)).sort(stringPropertySorter('id'));
     }
 }

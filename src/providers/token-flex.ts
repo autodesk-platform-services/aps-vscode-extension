@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { BaseTreeProvider } from './base';
-import { IContext } from '../common';
+import { IContext, stringPropertySorter } from '../common';
 import { IHint } from '../models/hubs';
 import {
     EntryType,
@@ -169,7 +169,7 @@ export class TokenFlexDataProvider extends BaseTreeProvider<TokenFlexEntry> {
         try {
             const contracts = await this._context.tokenFlexService.getContracts();
             return contracts.length > 0
-                ? contracts
+                ? contracts.sort(stringPropertySorter('contractName'))
                 : [{ hint: 'No contracts found.', tooltip: 'Token Flex contracts are only listed for users who are Token Flex administrators.' }];
         } catch (err: any) {
             return this.toErrorHint('contracts', err);

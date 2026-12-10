@@ -26,6 +26,7 @@
     "command.aps.oss.generateSignedUrl.title": "署名付き URL を生成",
     "command.aps.oss.deleteBucket.title": "バケットを削除",
     "command.aps.oss.loadMore.title": "さらに読み込む",
+    "command.aps.dm.refresh.title": "更新",
     "command.aps.dm.loadMore.title": "さらに読み込む",
     "category.DataManagement": "Autodesk Platform Services > Data Management",
     "command.aps.dm.copyHubID.title": "Hub ID をクリップボードにコピー",

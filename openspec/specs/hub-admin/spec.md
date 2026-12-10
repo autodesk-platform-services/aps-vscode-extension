@@ -139,3 +139,11 @@ Each node type SHALL offer its view-details command, and its copy-ID command whe
 #### Scenario: Context menu on a category
 - **WHEN** the user right-clicks a "Users", "Projects", or "Companies" category
 - **THEN** no Hub Admin commands are offered
+
+### Requirement: Hub ordering
+
+The view SHALL list hubs alphabetically, case-insensitively and with numbers in natural order, regardless of the order returned by the API.
+
+#### Scenario: Entries sorted
+- **WHEN** the list is shown
+- **THEN** its entries appear in alphabetical order

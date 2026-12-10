@@ -161,13 +161,13 @@ export class HubAdminDataProvider extends BaseTreeProvider<HubAdminEntry> {
         try {
             const hubsService = this._authContext === 'user' ? this._context.hubsService : this._context.hubsServiceApp;
             const hubs = await hubsService.getHubs();
-            return hubs.map(hub => ({
+            return hubs.map((hub): IHubAdminHub => ({
                 type: EntryType.Hub,
                 id: hub.id,
                 accountId: hub.id.replace(/^b\./, ''),
                 name: hub.name,
                 authContext: this._authContext
-            }));
+            })).sort(stringPropertySorter('name'));
         } catch (err) {
             showErrorMessage(`Could not list hubs`, err);
             return [];

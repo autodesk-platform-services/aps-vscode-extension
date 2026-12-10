@@ -87,3 +87,11 @@ When loading hubs, projects, or issues fails, the view SHALL show a single hint 
 #### Scenario: Triggered without a node
 - **WHEN** the command is run from the Command Palette instead of the tree view
 - **THEN** the error "This command can only be triggered from the tree view." is raised
+
+### Requirement: Hubs and projects
+
+The view SHALL list hubs and the projects of a hub alphabetically, case-insensitively and with numbers in natural order, regardless of the order returned by the API.
+
+#### Scenario: Entries sorted
+- **WHEN** the list is shown
+- **THEN** its entries appear in alphabetical order
