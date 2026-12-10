@@ -185,3 +185,11 @@ The query SHALL run with a cancellable progress notification "Running usage quer
 #### Scenario: Empty result
 - **WHEN** the query completes with no rows
 - **THEN** the JSON is shown with `total` 0 and an empty `rows` array
+
+### Requirement: Contract ordering
+
+The view SHALL list contracts (by contract name) alphabetically, case-insensitively and with numbers in natural order, regardless of the order returned by the API.
+
+#### Scenario: Entries sorted
+- **WHEN** the list is shown
+- **THEN** its entries appear in alphabetical order

@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { BaseTreeProvider } from './base';
-import { IContext } from '../common';
+import { IContext, stringPropertySorter } from '../common';
 import { IHint } from '../models/hubs';
 import {
     EntryType,
@@ -172,7 +172,7 @@ export class TeamAdminDataProvider extends BaseTreeProvider<TeamAdminEntry> {
         if (session.mode.kind !== 'manual-token' && !session.scopes.some(scope => scope.startsWith('tmadmapi:'))) {
             return [{ hint: 'Sign in again to grant Team Admin scopes.', tooltip: 'The current session was created before Team Admin scopes were requested. Sign out and sign in again.' }];
         }
-        return this.load('teams', () => this._context.teamAdminService.getTeams());
+        return this.load('teams', async () => (await this._context.teamAdminService.getTeams()).sort(stringPropertySorter('name')));
     }
 
     private async load(what: string, fetch: () => Promise<TeamAdminEntry[]>): Promise<TeamAdminEntry[]> {

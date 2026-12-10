@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import { BaseTreeProvider } from './base';
 import { Manifest, IDerivative } from '../models/model-derivative';
-import { IContext, showErrorMessage } from '../common';
+import { IContext, showErrorMessage, stringPropertySorter } from '../common';
 import * as hi from '../models/hubs';
 
 type HubsEntry = hi.IHub | hi.IProject | hi.IFolder | hi.IItem | hi.IVersion | IDerivative | hi.IHint | hi.ILoadMore;
@@ -109,7 +109,7 @@ export class HubsDataProvider extends BaseTreeProvider<HubsEntry> {
     /** Sorts a hub's projects alphabetically by name (case-insensitive); other parents keep the API's order. */
     private _sorted<T extends HubsEntry>(parent: hi.IHub | hi.IFolder | hi.IItem, items: T[]): T[] {
         return isHub(parent)
-            ? [...items].sort((a, b) => (a as hi.IProject).name.localeCompare((b as hi.IProject).name, undefined, { sensitivity: 'base', numeric: true }))
+            ? [...items].sort(stringPropertySorter<hi.IProject>('name') as (a: T, b: T) => number)
             : items;
     }
 
@@ -258,7 +258,7 @@ export class HubsDataProvider extends BaseTreeProvider<HubsEntry> {
     async _getHubs(): Promise<HubsEntry[]> {
         try {
             const hubs = await this._context.hubsService.getHubs();
-            return hubs.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base', numeric: true }));
+            return hubs.sort(stringPropertySorter('name'));
         } catch (err) {
             return [{
                 hint: 'Could not retrieve hubs.',

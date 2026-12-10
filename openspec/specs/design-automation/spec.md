@@ -251,3 +251,11 @@ Commands that act on a tree node SHALL require one. Invoking such a command with
 #### Scenario: Activity cannot be loaded
 - **WHEN** fetching the activity fails
 - **THEN** the error "Could not create workitem" is shown and no form opens
+
+### Requirement: Alphabetical ordering
+
+The view SHALL list owned and shared app bundles and activities, and the aliases of an app bundle or activity alphabetically, case-insensitively and with numbers in natural order, regardless of the order returned by the API.
+
+#### Scenario: Entries sorted
+- **WHEN** the list is shown
+- **THEN** its entries appear in alphabetical order

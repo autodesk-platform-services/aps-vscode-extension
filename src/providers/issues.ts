@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { BaseTreeProvider } from './base';
-import { IContext } from '../common';
+import { IContext, stringPropertySorter } from '../common';
 import { IHub, IProject, IHint } from '../models/hubs';
 import { IIssue } from '../models/issues';
 
@@ -89,7 +89,7 @@ export class IssuesDataProvider extends BaseTreeProvider<IssuesEntry> {
 
     async _getHubs(): Promise<IssuesEntry[]> {
         try {
-            return await this._context.hubsService.getHubs();
+            return (await this._context.hubsService.getHubs()).sort(stringPropertySorter('name'));
         } catch (err) {
             return [{
                 hint: 'Could not retrieve hubs.',
@@ -100,7 +100,7 @@ export class IssuesDataProvider extends BaseTreeProvider<IssuesEntry> {
 
     async _getProjects(hubId: string): Promise<IssuesEntry[]> {
         try {
-            return await this._context.hubsService.getProjects(hubId);
+            return (await this._context.hubsService.getProjects(hubId)).sort(stringPropertySorter('name'));
         } catch (err) {
             return [{
                 hint: 'Could not retrieve projects.',

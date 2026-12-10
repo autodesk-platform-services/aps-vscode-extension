@@ -187,3 +187,11 @@ Account nodes SHALL offer `aps.ssa.viewAccountDetails`, `aps.ssa.copyAccountID`,
 #### Scenario: Context menu per node type
 - **WHEN** the user opens the context menu on an account or a key
 - **THEN** only the commands for that node type are offered
+
+### Requirement: Alphabetical ordering
+
+The view SHALL list service accounts (by email) and each account's keys (by ID) alphabetically, case-insensitively and with numbers in natural order, regardless of the order returned by the API.
+
+#### Scenario: Entries sorted
+- **WHEN** the list is shown
+- **THEN** its entries appear in alphabetical order

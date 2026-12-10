@@ -235,3 +235,11 @@ Team nodes SHALL offer view details and copy ID under a "view" group and add use
 #### Scenario: Context menu on a product pool
 - **WHEN** the user right-clicks a product pool
 - **THEN** view details, copy product ID, and assign product are offered, and user-only commands are not
+
+### Requirement: Team ordering
+
+The view SHALL list teams alphabetically, case-insensitively and with numbers in natural order, regardless of the order returned by the API.
+
+#### Scenario: Entries sorted
+- **WHEN** the list is shown
+- **THEN** its entries appear in alphabetical order
