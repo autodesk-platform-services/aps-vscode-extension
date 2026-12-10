@@ -3,11 +3,12 @@ import { IContext, command } from '../common';
 import { IHub, IProject, IFolder, IItem, IVersion } from '../models/hubs';
 
 export class DataManagementCommands {
-    constructor(protected context: IContext, protected refresh: () => void, protected onLoadMore: (parentId: string) => void) {
+    constructor(protected context: IContext, protected refresh: () => void, protected onLoadMore: (parentId: string) => void, protected onRefresh: (entry?: IHub | IProject | IFolder | IItem | IVersion) => void) {
     }
 
     registerCommands(): vscode.Disposable[] {
         return [
+            command(this.context, 'aps.dm.refresh', this.refreshNode.bind(this)),
             command(this.context, 'aps.dm.loadMore', this.loadMore.bind(this)),
             command(this.context, 'aps.dm.copyHubID', this.copyHubID.bind(this)),
             command(this.context, 'aps.dm.copyProjectID', this.copyProjectID.bind(this)),
@@ -15,6 +16,11 @@ export class DataManagementCommands {
             command(this.context, 'aps.dm.copyItemID', this.copyItemID.bind(this)),
             command(this.context, 'aps.dm.copyVersionID', this.copyVersionID.bind(this)),
         ];
+    }
+
+    /** Refreshes the given tree node (hub, project, folder, item, or version), or the whole view if invoked without one. */
+    async refreshNode(entry?: IHub | IProject | IFolder | IItem | IVersion) {
+        this.onRefresh(entry);
     }
 
     async loadMore(parentId: string) {
