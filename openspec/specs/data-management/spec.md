@@ -96,13 +96,13 @@ Projects, folder contents, and item versions SHALL be fetched one page at a time
 - **WHEN** the whole view is refreshed, for example after a Model Derivative translation is started from either the app or user view
 - **THEN** all loaded pages and continuation state are discarded and each parent is fetched again from its first page
 
-### Requirement: Project ordering
+### Requirement: Hub and project ordering
 
-A hub's projects SHALL be listed alphabetically by name, case-insensitively. When further pages are loaded, the combined loaded projects SHALL be re-sorted. Children of other nodes SHALL keep the order returned by the API.
+Hubs SHALL be listed alphabetically by name, case-insensitively. A hub's projects SHALL be listed alphabetically by name, case-insensitively. When further pages are loaded, the combined loaded projects SHALL be re-sorted. Children of other nodes SHALL keep the order returned by the API.
 
-#### Scenario: Projects sorted by name
-- **WHEN** a hub is expanded
-- **THEN** its projects are listed A-Z by name regardless of the order the API returned them in
+#### Scenario: Hubs and projects sorted by name
+- **WHEN** the view is shown or a hub is expanded
+- **THEN** the hubs, or the hub's projects, are listed A-Z by name regardless of the order the API returned them in
 
 ### Requirement: Refresh
 

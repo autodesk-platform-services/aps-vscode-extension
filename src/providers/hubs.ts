@@ -257,7 +257,8 @@ export class HubsDataProvider extends BaseTreeProvider<HubsEntry> {
 
     async _getHubs(): Promise<HubsEntry[]> {
         try {
-            return await this._context.hubsService.getHubs();
+            const hubs = await this._context.hubsService.getHubs();
+            return hubs.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base', numeric: true }));
         } catch (err) {
             return [{
                 hint: 'Could not retrieve hubs.',

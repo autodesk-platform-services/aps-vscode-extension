@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Added
   - "Refresh" action for the Data Management (user) view, in the view title and on hub, project, folder, item, and version nodes, to pick up changes without signing out
 - Changed
-  - Projects in a hub are now sorted alphabetically
+  - Hubs and the projects in a hub are now sorted alphabetically
 
 ## [3.11.0] - 2026-11-27
 
